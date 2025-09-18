@@ -1,0 +1,26 @@
+<h1>{{ urun.ad }}</h1>
+<p>Fiyat: {{ urun.fiyat }}₺</p>
+
+<!-- Beğeni Butonu -->
+<form method="post" action="{% url 'urun_begeni_toggle' urun.id %}">
+  {% csrf_token %}
+  <button type="submit">
+    {% if user_been_liked %}
+      Beğeniyi Kaldır
+    {% else %}
+      Beğen
+    {% endif %}
+  </button>
+</form>
+
+<p>Toplam Beğeni: {{ urun.toplam_begeni }}</p>
+
+<!-- Satın Alma Butonu -->
+<form method="post" action="{% url 'satin_al' urun.id %}">
+  {% csrf_token %}
+  {% if urun.stok > 0 %}
+    <button type="submit">Satın Al</button>
+  {% else %}
+    <button type="button" disabled>Stokta Yok</button>
+  {% endif %}
+</form>

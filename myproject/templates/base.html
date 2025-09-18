@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}CRM Projesi{% endblock %}</title>
+    {% load static %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        /* Genel sayfa stili */
+        html, body {
+            height: 100%;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 16px;
+            background: linear-gradient(135deg, #c1d7ff, #e9f0ff);
+            color: #004080;
+        }
+        main {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 64, 128, 0.15);
+            max-width: 900px;
+            margin: 60px auto;
+            box-sizing: border-box;
+
+            /* Yazıları ortala ve büyüt */
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        /* Navbar sade ve temiz */
+        nav.navbar {
+            background-color: #ffffff !important;
+            border-bottom: 1px solid #dee2e6;
+        }
+        /* Navbar linkleri */
+        nav .nav-link {
+            color: #004080 !important;
+            font-weight: 600;
+        }
+        nav .nav-link:hover {
+            color: #002855 !important;
+        }
+        nav .navbar-brand {
+            color: #004080 !important;
+            font-weight: 700;
+        }
+
+        /* Arama formu */
+        form.d-flex input.form-control {
+            width: 280px;
+            padding: 10px 14px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            transition: border-color 0.3s ease;
+        }
+        form.d-flex input.form-control:focus {
+            border-color: #004080;
+            outline: none;
+            box-shadow: 0 0 8px rgba(0, 64, 128, 0.25);
+        }
+        form.d-flex button.btn {
+            font-size: 13px;
+            padding: 8px 16px;
+        }
+
+        /* Genel button stilleri */
+        button.btn-danger {
+            font-weight: 600;
+        }
+
+        /* İçerik alanı */
+        #content {
+            min-height: 70vh;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="#">CRM Panel</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      {% if user.is_authenticated %}
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="{% url 'urun_listesi' %}">Ürünler</a></li>
+        <li class="nav-item"><a class="nav-link" href="{% url 'iletisim' %}">İletişim</a></li>
+      </ul>
+
+      <form class="d-flex me-3" method="get" action="{% url 'urun_listesi' %}">
+        <input
+          class="form-control me-2"
+          type="search"
+          name="q"
+          placeholder="Ürün ara..."
+          aria-label="Ara"
+          value="{{ request.GET.q|default:'' }}"
+        >
+        <button class="btn btn-outline-primary" type="submit">Ara</button>
+      </form>
+
+      <form method="post" action="{% url 'cikis_yap' %}">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">Çıkış Yap</button>
+      </form>
+      {% else %}
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link disabled" href="#">Ürünler (Giriş Gerekiyor)</a></li>
+        <li class="nav-item"><a class="nav-link disabled" href="#">İletişim</a></li>
+      </ul>
+      <a href="{% url 'giris_yap' %}" class="btn btn-primary">Giriş Yap</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+
+<main id="content">
+    {% if user.is_authenticated %}
+      {% block content %}{% endblock %}
+    {% else %}
+      <p>Lütfen ürünleri görüntülemek için giriş yapınız.</p>
+      <div style="margin-top:20px;">
+        <a href="{% url 'giris_yap' %}" class="btn btn-primary btn-lg">Giriş Yap</a>
+      </div>
+    {% endif %}
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

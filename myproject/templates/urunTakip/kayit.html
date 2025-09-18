@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block title %}Kayıt Ol{% endblock %}
+
+{% block content %}
+<h1>Kayıt Ol</h1>
+
+{% if messages %}
+    <ul class="message-list">
+    {% for message in messages %}
+        <li>{{ message }}</li>
+    {% endfor %}
+    </ul>
+{% endif %}
+
+<form method="post" novalidate>
+    {% csrf_token %}
+    
+    <label for="email">Email:</label>
+    <input id="email" type="email" name="email" required placeholder="Email adresinizi giriniz" />
+    
+    <label for="ad">Ad:</label>
+    <input id="ad" type="text" name="ad" required placeholder="Adınızı giriniz" />
+    
+    <label for="sifre">Şifre:</label>
+    <input id="sifre" type="password" name="sifre" required placeholder="Şifrenizi giriniz" />
+    
+    <button type="submit">Kayıt Ol</button>
+</form>
+
+<p class="bottom-text">Zaten hesabınız var mı? <a href="{% url 'index' %}">Giriş Yap</a></p>
+{% endblock %}

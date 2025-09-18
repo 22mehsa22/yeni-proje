@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block title %}Ürün Detay{% endblock %}
+
+{% block content %}
+<h1>{{ urun.ad }}</h1>
+<p>{{ urun.aciklama }}</p>
+<p>Fiyat: {{ urun.fiyat }} TL</p>
+<!-- vs. -->
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}Ürün Arama{% endblock %}
+
+{% block content %}
+<h1>Ürün Arama</h1>
+
+<div class="search-container">
+    <form method="GET">
+        <input type="text" name="q" placeholder="Ürün adı girin..." value="{{ query }}">
+        <button type="submit">Ara</button>
+    </form>
+</div>
+
+<div class="products-grid">
+    {% for urun in urunler %}
+    <div class="product-card">
+        <h3>{{ urun.ad }}</h3>
+        <p>{{ urun.aciklama|default:"Açıklama yok." }}</p>
+        {% if urun.fiyat %}
+        <div class="product-price">{{ urun.fiyat }} ₺</div>
+        {% endif %}
+    </div>
+    {% empty %}
+    <p>Aramanızla eşleşen ürün bulunamadı.</p>
+    {% endfor %}
+</div>
+{% endblock %}
